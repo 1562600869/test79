@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图书馆藏书管理系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 图书馆藏书管理系统</h1>
+        </header>
+        
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="books">藏书管理</button>
+            <button class="tab-btn" data-tab="borrow">借阅管理</button>
+            <button class="tab-btn" data-tab="history">借阅历史</button>
+            <button class="tab-btn" data-tab="statistics">统计报表</button>
+        </nav>
+        
+        <main>
+            <section id="books" class="tab-content active">
+                <div class="toolbar">
+                    <div class="search-box">
+                        <input type="text" id="bookSearch" placeholder="搜索书名、作者或ISBN...">
+                        <select id="categoryFilter">
+                            <option value="">全部分类</option>
+                        </select>
+                    </div>
+                    <div class="actions">
+                        <label class="btn btn-secondary" for="csvImport">📁 批量导入CSV</label>
+                        <input type="file" id="csvImport" accept=".csv" style="display: none;">
+                        <button class="btn btn-primary" id="addBookBtn">➕ 添加书籍</button>
+                    </div>
+                </div>
+                
+                <div class="books-grid" id="booksGrid"></div>
+            </section>
+            
+            <section id="borrow" class="tab-content">
+                <div class="toolbar">
+                    <div class="search-box">
+                        <input type="text" id="borrowSearch" placeholder="搜索书籍...">
+                    </div>
+                </div>
+                
+                <div class="borrow-list" id="borrowList"></div>
+                
+                <div class="active-borrows">
+                    <h3>当前借阅（未归还）</h3>
+                    <div class="records-table" id="activeBorrowsTable"></div>
+                </div>
+            </section>
+            
+            <section id="history" class="tab-content">
+                <div class="toolbar">
+                    <div class="search-box">
+                        <input type="text" id="historyBorrowerSearch" placeholder="搜索借阅人...">
+                        <input type="text" id="historyBookSearch" placeholder="搜索书名...">
+                    </div>
+                </div>
+                
+                <div class="records-table" id="historyTable"></div>
+            </section>
+            
+            <section id="statistics" class="tab-content">
+                <div class="stats-cards" id="statsCards"></div>
+                
+                <div class="top-books-section">
+                    <h3>🏆 最热门书籍 Top 10</h3>
+                    <div class="top-books-list" id="topBooksList"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <div class="modal" id="bookModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="bookModalTitle">添加书籍</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="bookForm">
+                    <input type="hidden" id="bookId">
+                    <div class="form-group">
+                        <label>书名 *</label>
+                        <input type="text" id="bookTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label>作者 *</label>
+                        <input type="text" id="bookAuthor" required>
+                    </div>
+                    <div class="form-group">
+                        <label>ISBN *</label>
+                        <input type="text" id="bookIsbn" required>
+                    </div>
+                    <div class="form-group">
+                        <label>分类 *</label>
+                        <input type="text" id="bookCategory" required>
+                    </div>
+                    <div class="form-group">
+                        <label>库存数量 *</label>
+                        <input type="number" id="bookStock" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label>封面图片URL</label>
+                        <input type="url" id="bookCoverUrl" placeholder="https://...">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelBookBtn">取消</button>
+                        <button type="submit" class="btn btn-primary">保存</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="borrowModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>借阅书籍</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="borrowForm">
+                    <input type="hidden" id="borrowBookId">
+                    <div class="book-info" id="borrowBookInfo"></div>
+                    <div class="form-group">
+                        <label>借阅人 *</label>
+                        <input type="text" id="borrowerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>借阅期限（天）*</label>
+                        <input type="number" id="borrowDays" min="1" value="30" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelBorrowBtn">取消</button>
+                        <button type="submit" class="btn btn-primary">确认借阅</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="toast" id="toast"></div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
